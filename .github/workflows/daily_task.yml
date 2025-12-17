@@ -1,0 +1,16 @@
+name: Daily issue
+on:
+  schedule:
+    - cron: 20 07 * * *
+
+jobs:
+  create_issue:
+    name: Create daily task issues
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create daily task issue
+        run: |
+          echo "create issue"
+          echo "to be defined
