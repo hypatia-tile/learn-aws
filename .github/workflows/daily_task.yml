@@ -23,16 +23,15 @@ jobs:
             fi
           fi
           new_issue_url=$(gh issue create \
-            --title "$TITLE" \
+            --title "Daily note - $(date +%Y-%m-%d)" \
             --label "${LABELS}" \
-            --body "BODY")
+            --body "${BODY}")
           if [[ $PINNED == true ]]; then
             gh issue pin "$new_issue_url"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          TITLE: Daily note - $(date +%Y-%m-%d)
           LABELS: diary
           BODY: |
             ### Agenda
