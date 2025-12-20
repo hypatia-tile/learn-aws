@@ -1,8 +1,8 @@
 name: Daily issue
 on:
-  schedule:
-    - cron: 20 07 * * *
-
+  push:
+    branches:
+      - main
 jobs:
   create_issue:
     name: Create daily task issues
