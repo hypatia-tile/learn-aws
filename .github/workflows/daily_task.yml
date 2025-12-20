@@ -14,7 +14,7 @@ jobs:
         run: |
           if [[ $CLOSE_PREVIOUS == true ]]; then
             previous_issue_number=$(gh issue list \
-            --label "$LABELS" \
+            --label "${LABELS}" \
             --json number \
             --jq '.[0].number')
             if [[ -n $preious_issue_number ]]; then
